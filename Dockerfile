@@ -21,4 +21,6 @@ FROM eclipse-temurin:25.0.3_9-jre-noble AS prod
 WORKDIR /app
 COPY --from=build /app/service/target/service-1.2.1-jar-with-dependencies.jar ./
 
-CMD ["java", "-jar", "service-1.2.1-jar-with-dependencies.jar"]
+# By default the JVM takes only a quarter of the container's memory for its heap. Exit on running out of it,
+# so that the container is restarted instead of running on without the thread that accepts requests.
+CMD ["java", "-XX:MaxRAMPercentage=75", "-XX:+ExitOnOutOfMemoryError", "-jar", "service-1.2.1-jar-with-dependencies.jar"]
