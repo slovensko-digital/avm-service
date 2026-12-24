@@ -14,7 +14,8 @@ COPY service/pom.xml service/pom.xml
 COPY core/src core/src
 COPY service/src service/src
 
-RUN mvn package
+# The tests download forms from government servers, an outage there must not block a deploy
+RUN mvn package -DskipTests
 
 FROM eclipse-temurin:25.0.3_9-jre-noble AS prod
 
