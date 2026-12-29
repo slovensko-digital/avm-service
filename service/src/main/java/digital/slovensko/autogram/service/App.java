@@ -1,6 +1,7 @@
 package digital.slovensko.autogram.service;
 
 import digital.slovensko.autogram.core.Settings;
+import digital.slovensko.autogram.core.util.XMLUtils;
 import eu.europa.esig.dss.service.http.commons.TimestampDataLoader;
 import eu.europa.esig.dss.service.tsp.OnlineTSPSource;
 import eu.europa.esig.dss.spi.x509.tsp.CompositeTSPSource;
@@ -25,6 +26,8 @@ public class App {
         addOption("p", "port", true, "Port to listen on.");
 
     public static void start(String[] args) {
+        XMLUtils.registerTransformerFactory();
+
         try {
             CommandLine cmd = new DefaultParser().parse(options, args);
 
